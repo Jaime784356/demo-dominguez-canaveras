@@ -271,11 +271,11 @@ footer a{color:#a9c3bf}
 ====================================================================== -->
 <script>
 const CONFIG = {
-  telefono: "91 000 00 00",          // PENDIENTE: teléfono real
-  telefonoLink: "+34910000000",
-  whatsapp: "34600000000",            // PENDIENTE: WhatsApp de la clínica (sin +)
+  telefono: "916 72 40 13",           // Recepción (ficha de Google)
+  telefonoLink: "+34916724013",
+  whatsapp: null,                     // PENDIENTE: WhatsApp de la clínica, p. ej. "34600000000". Mientras sea null, el formulario invita a llamar
   email: "info@dominguezcanaveras.es",// PENDIENTE
-  direccion: "Coslada, Madrid",       // PENDIENTE: calle y número
+  direccion: "Plaza del Dr. Marañón, 5 · 28821 Coslada, Madrid",
   anioApertura: 2003,                 // A confirmar (fecha de constitución de la sociedad)
   plazasMes: 20,                      // Estudios con precio especial que la clínica ofrece cada mes
   plazasOcupadas: 14,                 // Actualizar de verdad: la escasez tiene que ser real
@@ -287,11 +287,11 @@ const CONFIG = {
   // HORARIO (PENDIENTE confirmar). Tramos "HH:MM-HH:MM" por día; [] = cerrado.
   // 0 = domingo, 1 = lunes ... 6 = sábado. Se calcula con la hora de Madrid.
   horario: {
-    1: ["10:00-14:00", "16:00-21:00"],
-    2: ["10:00-14:00", "16:00-21:00"],
-    3: ["10:00-14:00", "16:00-21:00"],
-    4: ["10:00-14:00", "16:00-21:00"],
-    5: ["10:00-14:00", "16:00-21:00"],
+    1: ["10:00-14:00", "16:00-20:30"],
+    2: ["10:00-14:00", "16:00-20:30"],
+    3: ["10:00-14:00", "16:00-20:30"],
+    4: ["10:00-14:00", "16:00-20:30"],
+    5: ["10:00-14:00", "16:00-20:30"],
     6: [],
     0: []
   },
@@ -335,7 +335,7 @@ const CONFIG = {
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><span class="stars">★★★★★</span> Más de <span data-c="anios"></span> años cuidando sonrisas en Coslada</span>
+      <span class="badge">Más de <span data-c="anios"></span> años cuidando sonrisas en Coslada</span>
       <h1>Sabrás qué necesitas y <em>cuánto cuesta</em>, antes de tocar un solo diente.</h1>
       <p class="sub">En Domínguez Cañaveras no somos una cadena: somos la clínica de siempre de Coslada. Primero un diagnóstico completo, después un plan con <b style="color:#fff">precio cerrado por escrito</b>. Si no te convence, te lo llevas a casa y decides sin presión.</p>
       <div class="hero-ctas">
@@ -379,7 +379,7 @@ const CONFIG = {
 <section class="strip" aria-label="Datos de la clínica">
   <div class="wrap">
     <div class="it"><b>+<span data-c="anios"></span></b><span>años en Coslada, con los mismos dueños</span></div>
-    <div class="it"><b class="ph">+8.000</b><span>pacientes atendidos </span></div>
+    <div class="it"><b>24 h</b><span>para confirmarte tu cita</span></div>
     <div class="it"><b>0 €</b><span>de sorpresas: el precio que firmas es el que pagas</span></div>
     <div class="it"><b>1</b><span>mismo dentista de principio a fin</span></div>
   </div>
@@ -527,7 +527,7 @@ const CONFIG = {
   <div class="wrap">
     <div class="rv-head reveal">
       <div><span class="eyebrow">Opiniones en Google</span><h2>Lo que dicen tus vecinos.</h2></div>
-      <a class="gscore" href="#" data-maps target="_blank" rel="noopener" style="text-decoration:none">
+      <a class="gscore" id="gScore" href="#" data-maps target="_blank" rel="noopener" style="text-decoration:none">
         <b class="ph" id="gNota">4,9</b><div><div class="stars">★★★★★</div><span style="font-size:.85rem;color:var(--muted)" class="ph" id="gNum">Basado en XX reseñas de Google</span></div>
       </a>
     </div>
@@ -563,7 +563,7 @@ const CONFIG = {
       <p class="lead" style="color:#a9c3bf;margin-top:1rem">Quedan <b style="color:var(--gold-2)" data-c="libres"></b> plazas este mes. Déjanos tus datos y te confirmamos día y hora en menos de 24 h.</p>
       <div class="info">
         <div><small>Teléfono</small><a href="#" data-tel><span data-c="telefono" class="ph"></span></a></div>
-        <div><small>WhatsApp</small><a href="#" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp →</a></div>
+        <div id="waRow"><small>WhatsApp</small><a href="#" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp →</a></div>
         <div><small>Dirección</small><b class="ph" data-c="direccion"></b><br><a href="#" data-maps target="_blank" rel="noopener" style="font-size:.92rem;color:var(--teal-2)">Cómo llegar en Google Maps →</a></div>
         <div><small>Horario </small>
           <p id="liveBox" style="margin:.3rem 0 .6rem;font-weight:700"></p>
@@ -626,7 +626,9 @@ const CONFIG = {
   document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + C.telefonoLink);
   document.querySelectorAll('[data-maps]').forEach(a => a.href = C.mapsUrl);
   const waMsg = encodeURIComponent('Hola, quiero pedir cita para el Estudio Completo de Sonrisa.');
-  document.querySelectorAll('[data-wa]').forEach(a => a.href = `https://wa.me/${C.whatsapp}?text=${waMsg}`);
+  if (C.whatsapp) document.querySelectorAll('[data-wa]').forEach(a => a.href = `https://wa.me/${C.whatsapp}?text=${waMsg}`);
+  else document.getElementById('waRow').remove();
+  document.querySelectorAll('[data-c=direccion],[data-c=telefono]').forEach(el => el.classList.remove('ph'));
   document.querySelector('[data-bar]').style.width = (C.plazasOcupadas / C.plazasMes * 100) + '%';
   document.querySelector('[data-map]').src = `https://maps.google.com/maps?q=${C.lat},${C.lng}&z=16&output=embed`;
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -682,6 +684,11 @@ const CONFIG = {
     document.getElementById('rvGrid').innerHTML = C.resenas.map(r =>
       `<div class="r reveal"><span class="stars">${'★'.repeat(r.estrellas || 5)}</span><q>${esc(r.texto)}</q><div class="who"><b>${esc(r.autor)}</b> · Reseña de Google</div></div>`).join('');
   }
+  // Sin reseñas reales: se oculta la sección (y su enlace del menú) para no mostrar nada de relleno
+  if (!C.resenas.length) {
+    document.getElementById('opiniones').remove();
+    document.querySelectorAll('a[href="#opiniones"]').forEach(a => a.parentElement.remove());
+  } else if (!C.notaGoogle) document.getElementById('gScore').remove();
   if (C.notaGoogle) { const n = document.getElementById('gNota'); n.textContent = C.notaGoogle; n.classList.remove('ph'); }
   if (C.numResenas) { const n = document.getElementById('gNum'); n.textContent = `Basado en ${C.numResenas} reseñas de Google`; n.classList.remove('ph'); }
 
@@ -712,8 +719,10 @@ const CONFIG = {
       f.reportValidity(); return;
     }
     const txt = `Hola, soy ${f.nombre.value.trim()} (tel. ${f.telefono.value.trim()}). Quiero pedir cita para el Estudio Completo de Sonrisa. Motivo: ${f.motivo.value}. Prefiero: ${f.momento.value}.`;
-    document.getElementById('formOk').style.display = 'block';
-    window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    const ok = document.getElementById('formOk');
+    ok.style.display = 'block';
+    if (C.whatsapp) window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    else ok.innerHTML = `¡Gracias! Para confirmar tu cita ahora mismo, llámanos al <a href="tel:${C.telefonoLink}" style="color:inherit">${C.telefono}</a>.`;
   });
 
   // Animaciones
