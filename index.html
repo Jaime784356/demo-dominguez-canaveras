@@ -339,7 +339,7 @@ const CONFIG = {
       <h1>Sabrás qué necesitas y <em>cuánto cuesta</em>, antes de tocar un solo diente.</h1>
       <p class="sub">En Domínguez Cañaveras no somos una cadena: somos la clínica de siempre de Coslada. Primero un diagnóstico completo, después un plan con <b style="color:#fff">precio cerrado por escrito</b>. Si no te convence, te lo llevas a casa y decides sin presión.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="#reserva">Quiero mi Estudio de Sonrisa →</a>
+        <a class="btn btn-gold" href="#reserva">Pedir cita →</a>
         <a class="btn btn-ghost" href="#estudio">¿Qué incluye?</a>
       </div>
       <ul class="checks">
@@ -369,7 +369,7 @@ const CONFIG = {
         <div class="slots-top"><span>Plazas de este mes</span><span><b data-c="libres"></b> libres</span></div>
         <div class="bar"><i data-bar></i></div>
       </div>
-      <a class="btn btn-gold" href="#reserva">Reservar mi plaza</a>
+      <a class="btn btn-gold" href="#reserva">Pedir cita</a>
       <p class="tiny" style="text-align:center;margin-top:.8rem">Si empiezas tratamiento, los <span data-c="precioEstudio"></span> € se te descuentan íntegros.</p>
     </aside>
   </div>
@@ -574,7 +574,7 @@ const CONFIG = {
     </div>
 
     <form class="book reveal" id="book" novalidate>
-      <h3>Quiero mi plaza</h3>
+      <h3>Pide tu cita</h3>
       <p class="tiny">Estudio Completo de Sonrisa · <span data-c="precioEstudio"></span> € descontables</p>
       <div class="f2">
         <div class="fld"><label for="nm">Nombre</label><input id="nm" name="nombre" required autocomplete="name" placeholder="Tu nombre"></div>
@@ -591,7 +591,7 @@ const CONFIG = {
       </div>
       <div class="fld"><label for="when">Mejor momento</label><select id="when" name="momento"><option>Mañanas</option><option selected>Tardes</option><option>Me da igual</option></select></div>
       <label class="legal"><input type="checkbox" id="ok" required> He leído y acepto la política de privacidad. Solo usaremos tus datos para gestionar tu cita.</label>
-      <button class="btn btn-gold" type="submit">Reservar mi plaza →</button>
+      <button class="btn btn-gold" type="submit">Pedir cita →</button>
       <div class="form-ok" id="formOk">¡Gracias! Te abrimos WhatsApp para confirmar tu plaza.</div>
     </form>
   </div>
@@ -613,7 +613,7 @@ const CONFIG = {
 
 <div class="mbar">
   <a class="btn btn-teal" href="#" data-tel>Llamar</a>
-  <a class="btn btn-gold" href="#reserva">Reservar plaza</a>
+  <a class="btn btn-gold" href="#reserva">Pedir cita</a>
 </div>
 
 <script>
@@ -625,7 +625,7 @@ const CONFIG = {
   document.querySelectorAll('[data-c]').forEach(el => el.textContent = vals[el.dataset.c]);
   document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + C.telefonoLink);
   document.querySelectorAll('[data-maps]').forEach(a => a.href = C.mapsUrl);
-  const waMsg = encodeURIComponent('Hola, quiero reservar mi Estudio Completo de Sonrisa.');
+  const waMsg = encodeURIComponent('Hola, quiero pedir cita para el Estudio Completo de Sonrisa.');
   document.querySelectorAll('[data-wa]').forEach(a => a.href = `https://wa.me/${C.whatsapp}?text=${waMsg}`);
   document.querySelector('[data-bar]').style.width = (C.plazasOcupadas / C.plazasMes * 100) + '%';
   document.querySelector('[data-map]').src = `https://maps.google.com/maps?q=${C.lat},${C.lng}&z=16&output=embed`;
@@ -711,7 +711,7 @@ const CONFIG = {
     if (!f.nombre.value.trim() || !f.telefono.value.trim() || !document.getElementById('ok').checked) {
       f.reportValidity(); return;
     }
-    const txt = `Hola, soy ${f.nombre.value.trim()} (tel. ${f.telefono.value.trim()}). Quiero reservar mi Estudio Completo de Sonrisa. Motivo: ${f.motivo.value}. Prefiero: ${f.momento.value}.`;
+    const txt = `Hola, soy ${f.nombre.value.trim()} (tel. ${f.telefono.value.trim()}). Quiero pedir cita para el Estudio Completo de Sonrisa. Motivo: ${f.motivo.value}. Prefiero: ${f.momento.value}.`;
     document.getElementById('formOk').style.display = 'block';
     window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
   });
