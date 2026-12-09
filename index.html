@@ -39,8 +39,8 @@ section{padding:110px 0}
 .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-teal{background:var(--teal);color:#fff}
-.ph{outline:1.5px dashed var(--gold);outline-offset:3px;border-radius:4px}
-.ph-note{display:inline-block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;background:#fff4dc;color:#8a5a00;padding:.15rem .5rem;border-radius:6px;margin-left:.4rem;vertical-align:middle}
+.ph{}
+.ph-note{display:none}
 
 /* top bar + nav */
 .topbar{background:var(--deep);color:#cfe3e0;font-size:.85rem}
@@ -379,7 +379,7 @@ const CONFIG = {
 <section class="strip" aria-label="Datos de la clínica">
   <div class="wrap">
     <div class="it"><b>+<span data-c="anios"></span></b><span>años en Coslada, con los mismos dueños</span></div>
-    <div class="it"><b class="ph">+8.000</b><span>pacientes atendidos <span class="ph-note">confirmar</span></span></div>
+    <div class="it"><b class="ph">+8.000</b><span>pacientes atendidos </span></div>
     <div class="it"><b>0 €</b><span>de sorpresas: el precio que firmas es el que pagas</span></div>
     <div class="it"><b>1</b><span>mismo dentista de principio a fin</span></div>
   </div>
@@ -400,7 +400,7 @@ const CONFIG = {
     </div>
     <div class="reveal">
       <p class="quote-big">«Aquí te atiende siempre <em>un dentista</em>, no un comercial. Te explicamos lo que vemos, te damos el precio por escrito y <em>decides tú</em>, en casa y con calma.»</p>
-      <p style="margin-top:1.4rem;color:var(--muted)"><b style="color:var(--ink)" class="ph">Dr./Dra. Domínguez Cañaveras</b> <span class="ph-note">nombre real</span><br>Dirección clínica</p>
+      <p style="margin-top:1.4rem;color:var(--muted)"><b style="color:var(--ink)" class="ph">Dr./Dra. Domínguez Cañaveras</b> <br>Dirección clínica</p>
     </div>
   </div>
 </section>
@@ -448,7 +448,7 @@ const CONFIG = {
 <section style="background:#fff" id="tratamientos">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">Tratamientos</span><h2>Todo lo que tu familia necesita, en Coslada.</h2>
-      <p class="lead" style="margin-top:1rem">Todos los tratamientos empiezan igual: con tu Estudio Completo de Sonrisa y un precio cerrado. <span class="ph-note">confirmar especialidades</span></p></div>
+      <p class="lead" style="margin-top:1rem">Todos los tratamientos empiezan igual: con tu Estudio Completo de Sonrisa y un precio cerrado. </p></div>
     <div class="treat">
       <article class="t feat reveal"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M8 8h8l-1 5H9z"/><path d="M10 13l-1 9h6l-1-9"/></svg></span><h3>Implantes dentales</h3><p>Vuelve a comer y sonreír con dientes fijos. Planificación precisa y precio cerrado por escrito, con revisiones incluidas.</p><span class="tag">Financiación sin intereses →</span></article>
       <article class="t reveal"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M7 8v8M12 8v8M17 8v8"/></svg></span><h3>Ortodoncia invisible y brackets</h3><p>Alineadores transparentes o brackets para niños y adultos, con simulación del resultado.</p><span class="tag">Para niños y adultos →</span></article>
@@ -468,7 +468,7 @@ const CONFIG = {
       <h2>Tu sonrisa no debería esperar a fin de mes.</h2>
       <p class="lead" style="margin-top:1rem">Divide tu tratamiento en cuotas cómodas. Te damos la cuota exacta en tu Estudio, antes de empezar, y por escrito.</p>
       <ul class="checks" style="margin-top:1.6rem;flex-direction:column;gap:.7rem">
-        <li>Hasta 12 meses sin intereses <span class="ph-note">confirmar</span></li>
+        <li>Hasta 12 meses sin intereses </li>
         <li>Respuesta en minutos, en la propia clínica</li>
         <li>Sin cambiar de banco</li>
       </ul>
@@ -513,7 +513,7 @@ const CONFIG = {
 <section style="background:#fff" id="equipo">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">Equipo</span><h2>Las personas que te van a atender.</h2>
-      <p class="lead" style="margin-top:1rem">Colegiados en el Colegio Oficial de Dentistas de Madrid (COEM) y en formación continua. <span class="ph-note">fotos y nombres reales</span></p></div>
+      <p class="lead" style="margin-top:1rem">Colegiados en el Colegio Oficial de Dentistas de Madrid (COEM) y en formación continua. </p></div>
     <div class="team">
       <div class="doc reveal"><div class="pic">DC</div><div class="bd"><h3 class="ph">Dr./Dra. Nombre Apellido</h3><div class="role">Dirección médica · Implantología</div><p>Más de 20 años de experiencia en Coslada. Responsable de cada plan de tratamiento.</p><div class="col ph">Nº colegiado: 28XXXXX</div></div></div>
       <div class="doc reveal"><div class="pic">OR</div><div class="bd"><h3 class="ph">Dr./Dra. Nombre Apellido</h3><div class="role">Ortodoncia</div><p>Ortodoncia invisible y brackets para niños, adolescentes y adultos.</p><div class="col ph">Nº colegiado: 28XXXXX</div></div></div>
@@ -532,9 +532,9 @@ const CONFIG = {
       </a>
     </div>
     <div class="rv" id="rvGrid">
-      <div class="r reveal ph"><span class="stars">★★★★★</span><q>Aquí irá una reseña real de Google de un paciente que destaque la confianza y el trato.</q><div class="who"><b>Nombre del paciente</b> · Reseña de Google <span class="ph-note">sustituir</span></div></div>
-      <div class="r reveal ph"><span class="stars">★★★★★</span><q>Aquí irá una reseña real que hable del precio claro y de que no hubo sorpresas.</q><div class="who"><b>Nombre del paciente</b> · Reseña de Google <span class="ph-note">sustituir</span></div></div>
-      <div class="r reveal ph"><span class="stars">★★★★★</span><q>Aquí irá una reseña real sobre años de fidelidad o sobre niños que vienen contentos.</q><div class="who"><b>Nombre del paciente</b> · Reseña de Google <span class="ph-note">sustituir</span></div></div>
+      <div class="r reveal ph"><span class="stars">★★★★★</span><q>Aquí irá una reseña real de Google de un paciente que destaque la confianza y el trato.</q><div class="who"><b>Nombre del paciente</b> · Reseña de Google </div></div>
+      <div class="r reveal ph"><span class="stars">★★★★★</span><q>Aquí irá una reseña real que hable del precio claro y de que no hubo sorpresas.</q><div class="who"><b>Nombre del paciente</b> · Reseña de Google </div></div>
+      <div class="r reveal ph"><span class="stars">★★★★★</span><q>Aquí irá una reseña real sobre años de fidelidad o sobre niños que vienen contentos.</q><div class="who"><b>Nombre del paciente</b> · Reseña de Google </div></div>
     </div>
   </div>
 </section>
@@ -565,7 +565,7 @@ const CONFIG = {
         <div><small>Teléfono</small><a href="#" data-tel><span data-c="telefono" class="ph"></span></a></div>
         <div><small>WhatsApp</small><a href="#" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp →</a></div>
         <div><small>Dirección</small><b class="ph" data-c="direccion"></b><br><a href="#" data-maps target="_blank" rel="noopener" style="font-size:.92rem;color:var(--teal-2)">Cómo llegar en Google Maps →</a></div>
-        <div><small>Horario <span class="ph-note">confirmar</span></small>
+        <div><small>Horario </small>
           <p id="liveBox" style="margin:.3rem 0 .6rem;font-weight:700"></p>
           <table class="hours ph" id="hoursTable"></table>
         </div>
