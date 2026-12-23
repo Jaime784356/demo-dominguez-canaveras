@@ -212,10 +212,10 @@ nav .btn{padding:.7rem 1.25rem;font-size:.92rem}
 .days .chip{flex:none;display:flex;flex-direction:column;align-items:center;min-width:70px;font-size:.78rem;text-transform:capitalize}
 .days .chip strong{font-size:1.25rem;line-height:1.2}
 .days .chip small{font-size:.72rem;opacity:.75}
-.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-@media(max-width:560px){.bands{grid-template-columns:1fr}}
-.bands .chip{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.85rem 1rem}
-.bands .chip small{font-weight:500;opacity:.75;font-size:.8rem}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem}
+.slot-group{margin-bottom:.9rem}
+.slot-group small{display:block;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#93a19f;margin-bottom:.45rem}
+.empty{color:var(--muted);font-size:.93rem}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 .grid2 label{display:flex;flex-direction:column;gap:.35rem;font-size:.86rem;font-weight:700;color:var(--pine)}
@@ -546,7 +546,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   <div class="wrap">
     <span class="eyebrow">Pedir cita</span>
     <h2>Pide tu cita <em>en un minuto</em>.</h2>
-    <p class="lead">Dinos el motivo, el día y la franja que prefieres. Te contactaremos para confirmar la hora exacta.</p>
+    <p class="lead">Elige el motivo, el día y la hora que mejor te vengan dentro de nuestro horario. Te confirmaremos la cita por teléfono.</p>
     <div class="book">
       <form class="card reveal" id="bookForm" novalidate>
         <fieldset class="fs">
@@ -564,16 +564,12 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
           </div>
         </fieldset>
         <fieldset class="fs">
-          <legend><span>2</span>Día preferido</legend>
+          <legend><span>2</span>Día</legend>
           <div class="days" id="days"></div>
         </fieldset>
         <fieldset class="fs">
-          <legend><span>3</span>Franja horaria</legend>
-          <div class="bands" id="bands">
-            <button type="button" class="chip" data-band="Mañana" aria-pressed="false">Mañana<small>Antes de las 14:00</small></button>
-            <button type="button" class="chip" data-band="Tarde" aria-pressed="false">Tarde<small>Después de las 16:00</small></button>
-            <button type="button" class="chip" data-band="Indiferente" aria-pressed="false">Me da igual<small>La primera libre</small></button>
-          </div>
+          <legend><span>3</span>Hora</legend>
+          <div id="slots"><p class="empty">Primero elige un día.</p></div>
         </fieldset>
         <fieldset class="fs" style="margin-bottom:0">
           <legend><span>4</span>Tus datos</legend>
@@ -591,7 +587,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
           <ul class="sum-list">
             <li id="cType" class="done"><span class="ok">✓</span><span class="lbl">Motivo</span><span class="val" id="sType"></span></li>
             <li id="cDay"><span class="ok">✓</span><span class="lbl">Día</span><span class="val" id="sDay"></span></li>
-            <li id="cBand"><span class="ok">✓</span><span class="lbl">Franja</span><span class="val" id="sBand"></span></li>
+            <li id="cTime"><span class="ok">✓</span><span class="lbl">Hora</span><span class="val" id="sTime"></span></li>
             <li id="cData"><span class="ok">✓</span><span class="lbl">Datos</span><span class="val" id="sData"></span></li>
           </ul>
           <label class="consent"><input type="checkbox" id="fConsent"> <span>Acepto que la clínica use mis datos únicamente para gestionar esta cita, según su <a href="#" onclick="return false">política de privacidad</a>.</span></label>
@@ -690,20 +686,31 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
 // que dependen de ellos aparecen solos. Si están vacíos, se ocultan.
 const CONFIG = {
   nombre: "Clínica Dental Dra. Jiménez",
-  telefono: "",          // p. ej. "912 345 678"
+  telefono: "916 66 38 46",
   email: "",             // p. ej. "clinica@ejemplo.com"
   whatsapp: "",          // móvil con prefijo, solo dígitos: "34600000000"
   direccion: "Plaza de Andalucía 6, 28523 Rivas-Vaciamadrid",
   coords: "40.3642323,-3.5484912",
   // 0=domingo ... 6=sábado. Tramos [apertura, cierre] "HH:MM". Vacío {} = se oculta.
-  horario: {},
-  festivos: [],          // fechas cerradas "AAAA-MM-DD"
+  // Fuente: directorio GioDental (L–V 10:00–14:00 y 16:00–20:30). Confirmar con la clínica.
+  horario: {
+    1:[["10:00","14:00"],["16:00","20:30"]],
+    2:[["10:00","14:00"],["16:00","20:30"]],
+    3:[["10:00","14:00"],["16:00","20:30"]],
+    4:[["10:00","14:00"],["16:00","20:30"]],
+    5:[["10:00","14:00"],["16:00","20:30"]]
+  },
+  festivos: ["2026-12-25","2027-01-01","2027-01-06"], // fechas cerradas "AAAA-MM-DD"
+  paso: 30,              // minutos entre horas de cita
+  duracion: 30,          // la última cita empieza este nº de minutos antes del cierre
+  antelacion: 60,        // minutos mínimos de antelación para reservar hoy
   diasVista: 14          // días laborables que se ofrecen en la reserva
 };
 
 const $ = id => document.getElementById(id);
 const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
 const hh = s => s.replace(/^0/,"");
+const fmt = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 const DOW = ["dom","lun","mar","mié","jue","vie","sáb"];
 const MON = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
@@ -783,7 +790,7 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
 }));
 
 // ===== Reserva =====
-const state = { type: "Primera visita", day: null, band: null };
+const state = { type: "Primera visita", day: null, time: null };
 function pressOnly(container, btn){ container.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === btn)); }
 
 $("types").addEventListener("click", e => {
@@ -796,11 +803,46 @@ document.querySelectorAll("[data-book]").forEach(a => a.addEventListener("click"
   $("reserva").scrollIntoView({ behavior: "smooth" });
 }));
 
+// Horas libres de un día según el horario (hoy: respetando la antelación mínima)
+function slotsFor(d){
+  if (!isOpenDay(d)) return [];
+  const now = new Date();
+  const minT = iso(d) === iso(now) ? now.getHours()*60 + now.getMinutes() + CONFIG.antelacion : -1;
+  const out = [];
+  (CONFIG.horario[d.getDay()] || []).forEach(([a,b]) => {
+    for (let m = toMin(a); m + CONFIG.duracion <= toMin(b); m += CONFIG.paso) if (m >= minT) out.push(m);
+  });
+  return out;
+}
+function renderSlots(){
+  const box = $("slots"); box.innerHTML = "";
+  if (!state.day) { box.innerHTML = '<p class="empty">Primero elige un día.</p>'; return; }
+  const all = slotsFor(state.day);
+  if (!all.length) { box.innerHTML = '<p class="empty">No quedan horas libres este día. Elige otro.</p>'; return; }
+  [["Mañana", all.filter(m => m < 15*60)], ["Tarde", all.filter(m => m >= 15*60)]].forEach(([label, list]) => {
+    if (!list.length) return;
+    const g = document.createElement("div"); g.className = "slot-group";
+    g.innerHTML = `<small>${label}</small><div class="slots"></div>`;
+    list.forEach(m => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = fmt(m); b.dataset.t = fmt(m);
+      b.setAttribute("aria-pressed", state.time === fmt(m));
+      g.lastChild.appendChild(b);
+    });
+    box.appendChild(g);
+  });
+}
+$("slots").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $("slots").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  state.time = b.dataset.t; update();
+});
+
 (function buildDays(){
-  const box = $("days"); let d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+1);
+  const box = $("days"); let d = new Date(); d.setHours(0,0,0,0);
   let n = 0, guard = 0;
   while (n < CONFIG.diasVista && guard++ < 60) {
-    if (isOpenDay(d)) {
+    if (slotsFor(d).length) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
       b.dataset.date = iso(d);
@@ -814,14 +856,9 @@ document.querySelectorAll("[data-book]").forEach(a => a.addEventListener("click"
     const b = e.target.closest(".chip"); if (!b) return;
     pressOnly(box, b);
     const [y,m,dd] = b.dataset.date.split("-").map(Number);
-    state.day = new Date(y, m-1, dd); update();
+    state.day = new Date(y, m-1, dd); state.time = null; renderSlots(); update();
   });
 })();
-
-$("bands").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  pressOnly($("bands"), b); state.band = b.dataset.band; update();
-});
 ["fName","fPhone"].forEach(id => $(id).addEventListener("input", () => { $(id).classList.remove("bad"); update(); }));
 $("fConsent").addEventListener("change", update);
 
@@ -831,19 +868,19 @@ function update(){
   const dataOk = name.length > 1 && validPhone(phone);
   $("sType").textContent = state.type;
   $("sDay").textContent = state.day ? cap(LONG(state.day)) : "—";
-  $("sBand").textContent = state.band || "—";
+  $("sTime").textContent = state.time ? hh(state.time) + " h" : "—";
   $("sData").textContent = dataOk ? name : "—";
   $("cDay").classList.toggle("done", !!state.day);
-  $("cBand").classList.toggle("done", !!state.band);
+  $("cTime").classList.toggle("done", !!state.time);
   $("cData").classList.toggle("done", dataOk);
-  const steps = 1 + !!state.day + !!state.band + dataOk;
+  const steps = 1 + !!state.day + !!state.time + dataOk;
   const pct = steps * 25;
   $("progBar").style.width = pct + "%";
   $("progPct").textContent = pct + "%";
   $("progTxt").textContent = steps === 4 ? "¡Todo listo!" : `Paso ${steps+1} de 4`;
   const ready = steps === 4 && $("fConsent").checked;
   $("sendBtn").classList.toggle("pending", !ready);
-  $("sendTxt").textContent = steps < 4 ? "Completa los pasos para enviar" : !$("fConsent").checked ? "Acepta la política de privacidad" : CONFIG.whatsapp ? "Enviar por WhatsApp" : "Enviar solicitud";
+  $("sendTxt").textContent = steps < 4 ? "Completa los pasos para enviar" : !$("fConsent").checked ? "Acepta la política de privacidad" : CONFIG.whatsapp ? "Enviar por WhatsApp" : CONFIG.email ? "Enviar solicitud" : "Confirmar cita";
   $("err").textContent = "";
 }
 
@@ -851,8 +888,8 @@ function buildMsg(){
   const lines = [
     `Hola, quería pedir cita en ${CONFIG.nombre}.`,
     `Motivo: ${state.type}`,
-    `Día preferido: ${cap(LONG(state.day))}`,
-    `Franja: ${state.band}`,
+    `Día: ${cap(LONG(state.day))}`,
+    `Hora: ${hh(state.time)} h`,
     `Nombre: ${$("fName").value.trim()}`,
     `Teléfono: ${$("fPhone").value.trim()}`
   ];
@@ -864,7 +901,7 @@ function buildMsg(){
 $("sendBtn").addEventListener("click", () => {
   const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
   if (!state.day) return $("err").textContent = "Elige un día.";
-  if (!state.band) return $("err").textContent = "Elige una franja horaria.";
+  if (!state.time) return $("err").textContent = "Elige una hora.";
   if (name.length < 2) { $("fName").classList.add("bad"); $("fName").focus(); return $("err").textContent = "Escribe tu nombre."; }
   if (!validPhone(phone)) { $("fPhone").classList.add("bad"); $("fPhone").focus(); return $("err").textContent = "Revisa el teléfono: necesitamos al menos 9 dígitos."; }
   if (!$("fConsent").checked) return $("err").textContent = "Acepta la política de privacidad para continuar.";
@@ -875,19 +912,22 @@ $("sendBtn").addEventListener("click", () => {
   } else if (CONFIG.email) {
     url = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Solicitud de cita · " + state.type)}&body=${encodeURIComponent(buildMsg())}`;
     txt = "Se ha abierto tu correo con el mensaje listo. Envíalo y te llamaremos para confirmar la hora.";
-  } else {
-    txt = "Hemos recibido tu solicitud. Te llamaremos para confirmar la hora.";
+  } else if (CONFIG.telefono) {
+    url = telHref(CONFIG.telefono);
+    txt = `Tu cita: ${state.type}, ${LONG(state.day)} a las ${hh(state.time)} h. Llámanos al ${CONFIG.telefono} para confirmarla y te la reservamos.`;
   }
+  const isTel = url.startsWith("tel:");
   $("reopenBtn").hidden = !url;
-  if (url) { $("reopenBtn").href = url; window.open(url, "_blank", "noopener"); }
+  $("reopenBtn").textContent = isTel ? "Llamar al " + CONFIG.telefono : "Abrir de nuevo";
+  $("reopenBtn").target = isTel ? "" : "_blank";
+  if (url) { $("reopenBtn").href = url; if (!isTel) window.open(url, "_blank", "noopener"); }
   $("doneTxt").textContent = txt;
   $("bkForm").hidden = true; $("bkDone").hidden = false;
 });
 $("newBtn").addEventListener("click", () => {
   $("bookForm").reset(); $("fConsent").checked = false;
-  state.day = null; state.band = null;
+  state.day = null; state.time = null; renderSlots();
   $("days").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
-  $("bands").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
   $("bkDone").hidden = true; $("bkForm").hidden = false; update();
 });
 update();
