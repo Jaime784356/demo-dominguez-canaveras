@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- Propuesta de diseño: quitar al publicar la web definitiva -->
+<title>Clínica Dental Dra. Jiménez · Dentista familiar en Rivas-Vaciamadrid</title>
+<meta name="description" content="Clínica Dental Dra. Jiménez, en la Plaza de Andalucía 6 de Rivas-Vaciamadrid. Odontología para niños y adultos: ortodoncia, Invisalign, implantes, prótesis y estética dental. Primera visita gratuita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0e3b39; --pine-2:#145250; --deep:#0a2928; --mint:#dcefe7; --mint-2:#c4e4d7;
+  --sun:#f3b443; --sun-2:#e09a1f; --peach:#fbe3cf; --cream:#fbf9f4; --sand:#f3eee3;
+  --line:#e4ded0; --text:#1d2b2a; --muted:#5b6b69; --white:#fff;
+  --shadow:0 30px 70px -36px rgba(10,41,40,.5);
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+.hero-grid>*,.book>*,.contact>*,.doc>*{min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);color:var(--pine);line-height:1.05;letter-spacing:-.01em;font-weight:400}
+h1 em,h2 em{font-style:italic;color:var(--pine-2);background:linear-gradient(transparent 62%,rgba(243,180,67,.45) 62%);padding:0 .08em}
+h2{font-size:clamp(2.1rem,4.2vw,3.4rem)}
+h3{font-family:var(--sans);font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font:800 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pine-2);margin-bottom:1rem}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(243,180,67,.25)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:620px;margin-top:1rem}
+section{padding:110px 0;position:relative}
+@media(max-width:700px){section{padding:76px 0}}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font:700 .98rem var(--sans);padding:1rem 1.6rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--sun);color:var(--deep);box-shadow:0 14px 30px -14px rgba(224,154,31,.95)}
+.btn-primary:hover{background:var(--sun-2)}
+.btn-pine{background:var(--pine);color:#fff}
+.btn-pine:hover{background:var(--deep)}
+.btn-line{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+.btn-line:hover{background:var(--pine);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-wa{background:#22c55e;color:#06290f}
+.btn-wa:hover{background:#16a34a;color:#fff}
+
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:var(--sun);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== Topbar + nav ===== */
+.topbar{background:var(--deep);color:#a9c4bf;font-size:.84rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
+.topbar a{text-decoration:none;color:#fff;font-weight:700}
+.topbar b{color:#fff}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-weight:700}
+.status i{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex:none}
+.status.open i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+.status.closed i{background:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.22)}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 10px 30px -18px rgba(10,41,40,.35)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--pine)}
+.logo-mark{width:46px;height:46px;border-radius:50% 50% 50% 14px;background:var(--pine);color:var(--sun);display:grid;place-items:center;flex:none}
+.logo-mark svg{width:24px;height:24px}
+.logo span{line-height:1.1}
+.logo strong{display:block;font:400 1.3rem var(--serif)}
+.logo small{display:block;font-size:.74rem;color:var(--muted);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text);font-weight:600;font-size:.93rem;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--sun);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+nav .btn{padding:.7rem 1.25rem;font-size:.92rem}
+@media(max-width:980px){.nav-links{display:none}}
+
+/* ===== Hero ===== */
+.hero{padding:70px 0 120px;overflow:hidden;background:radial-gradient(700px 520px at 92% 0%,var(--mint),transparent 62%),radial-gradient(500px 400px at 0% 100%,var(--peach),transparent 65%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:3rem}}
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .95rem;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.86rem;font-weight:600}
+.pill svg{width:16px;height:16px;color:var(--sun-2)}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);margin:1.4rem 0 1.3rem}
+.hero p.sub{font-size:1.15rem;color:var(--muted);max-width:540px}
+.hero-ctas{display:flex;gap:.9rem;margin:2.2rem 0 2.4rem;flex-wrap:wrap}
+.facts{display:flex;gap:2.2rem;flex-wrap:wrap;padding-top:1.6rem;border-top:1px solid var(--line);max-width:580px}
+.facts div{font-size:.88rem;color:var(--muted)}
+.facts b{display:block;font:700 1.02rem var(--sans);color:var(--pine)}
+.facts a{text-decoration:none}
+
+/* Tarjeta visual: primera visita */
+.visit{position:relative}
+.visit-card{background:var(--pine);color:#fff;border-radius:32px;padding:2.3rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.visit-card::before{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(243,180,67,.4),transparent 70%)}
+.visit-card .tag{display:inline-block;background:var(--sun);color:var(--deep);font:800 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px}
+.visit-card h3{color:#fff;font:400 2rem var(--serif);margin:1rem 0 .4rem;position:relative}
+.visit-card p{color:#a9c4bf;font-size:.95rem;max-width:360px}
+.vlist{list-style:none;margin:1.6rem 0;display:grid;gap:.75rem;position:relative}
+.vlist li{display:flex;gap:.85rem;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:.8rem 1rem;font-weight:600;font-size:.95rem;transition:transform .3s,background .3s}
+.vlist li:hover{transform:translateX(4px);background:rgba(255,255,255,.1)}
+.vlist .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--pine);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.vlist small{display:block;color:#a9c4bf;font-weight:500;font-size:.82rem}
+.price{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.14);position:relative}
+.price span{color:#a9c4bf;font-size:.9rem}
+.price b{font:400 2.6rem var(--serif);color:var(--sun);line-height:1}
+.float{position:absolute;background:#fff;border-radius:18px;padding:.8rem 1rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;font-size:.85rem;color:var(--muted);animation:bob 5s ease-in-out infinite}
+.float b{display:block;color:var(--pine);font-size:.95rem}
+.float .ic{width:38px;height:38px;border-radius:12px;background:var(--peach);display:grid;place-items:center;color:var(--sun-2);flex:none}
+.float .ic svg{width:20px;height:20px}
+.float.f1{left:-34px;bottom:-30px}
+.float.f2{right:-22px;top:-22px;animation-delay:-2.5s}
+.float.f2 .ic{background:var(--mint);color:var(--pine)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:600px){.float.f1{left:-8px;bottom:-30px}.float.f2{right:-6px;top:-34px}}
+
+/* ===== Franja de ventajas ===== */
+.strip{padding:0;margin-top:-56px;z-index:2}
+.strip-box{background:#fff;border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 20px 50px -36px rgba(10,41,40,.5)}
+.strip-box div{padding:1.6rem 1.5rem;border-right:1px solid var(--line);display:flex;gap:.9rem;align-items:flex-start}
+.strip-box div:last-child{border-right:0}
+.strip-box svg{width:26px;height:26px;flex:none;color:var(--pine-2);margin-top:.15rem}
+.strip-box b{display:block;font-weight:700;color:var(--pine);margin-bottom:.15rem}
+.strip-box span{font-size:.9rem;color:var(--muted)}
+@media(max-width:900px){.strip-box{grid-template-columns:1fr 1fr}.strip-box div:nth-child(2){border-right:0}.strip-box div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.strip-box{grid-template-columns:1fr}.strip-box div{border-right:0;border-bottom:1px solid var(--line)}.strip-box div:last-child{border-bottom:0}}
+
+/* ===== Tratamientos ===== */
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filters button{font:700 .86rem var(--sans);padding:.6rem 1.05rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--pine);cursor:pointer;transition:.15s}
+.filters button:hover{border-color:var(--pine)}
+.filters button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tgrid{grid-template-columns:1fr}}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.7rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.tcard.hide{display:none}
+.ico{width:50px;height:50px;border-radius:16px;background:var(--mint);display:grid;place-items:center;color:var(--pine);flex:none}
+.ico svg{width:26px;height:26px}
+.tcard:nth-child(3n+2) .ico{background:var(--peach);color:var(--sun-2)}
+.tcard:nth-child(3n) .ico{background:var(--sand);color:var(--pine-2)}
+.tcard p{color:var(--muted);font-size:.95rem;flex:1}
+.tcard .tg{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#93a19f}
+.tcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem}
+.tcard ul li{font-size:.78rem;font-weight:600;background:var(--sand);color:var(--pine-2);padding:.25rem .6rem;border-radius:999px}
+.tcard a{font-weight:700;color:var(--pine-2);text-decoration:none;font-size:.92rem;cursor:pointer;margin-top:.3rem}
+.tcard a:hover{text-decoration:underline}
+
+/* ===== La doctora ===== */
+.doc-sec{background:var(--sand)}
+.doc{display:grid;grid-template-columns:.85fr 1.15fr;gap:4.5rem;align-items:center}
+@media(max-width:900px){.doc{grid-template-columns:1fr;gap:2.5rem}}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:200px 200px 32px 32px;background:linear-gradient(160deg,var(--mint-2),var(--mint) 55%,var(--peach));overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}
+.portrait svg.big{width:62%;height:auto;color:var(--pine);opacity:.9}
+.portrait .ini{position:absolute;top:2rem;left:50%;transform:translateX(-50%);font:400 1rem var(--serif);color:var(--pine-2);letter-spacing:.3em;text-transform:uppercase}
+.cred{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;background:rgba(251,249,244,.95);border-radius:20px;padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:var(--muted)}
+.cred b{display:block;color:var(--pine);font-size:.95rem}
+.doc h2{margin-bottom:.4rem}
+.doc .role{font-weight:700;color:var(--sun-2);letter-spacing:.02em}
+.quote{font:italic 400 1.45rem/1.4 var(--serif);color:var(--pine);margin:1.6rem 0;padding-left:1.3rem;border-left:3px solid var(--sun)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.8rem}
+@media(max-width:520px){.specs{grid-template-columns:1fr}}
+.specs div{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;display:flex;gap:.8rem;align-items:center;font-weight:700;color:var(--pine)}
+.specs div i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+
+/* ===== Peques ===== */
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:900px){.kids{grid-template-columns:1fr;gap:2.5rem}}
+.age{display:grid;gap:.8rem;margin-top:2rem}
+.age div{display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem}
+.age b{font:400 1.5rem var(--serif);color:var(--sun-2)}
+.age p{font-size:.94rem;color:var(--muted)}
+.age p strong{color:var(--pine);display:block}
+.kid-art{background:var(--pine);border-radius:32px;padding:2.4rem;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.kid-art h3{color:#fff;font:400 1.8rem var(--serif);margin-bottom:.6rem}
+.kid-art p{color:#a9c4bf}
+.teeth{display:flex;gap:.55rem;justify-content:center;margin:2rem 0 1.2rem}
+.teeth span{width:46px;height:58px;background:#fff;border-radius:16px 16px 22px 22px;position:relative;transition:transform .3s,background .3s;cursor:pointer;box-shadow:inset 0 -8px 12px -8px rgba(0,0,0,.2)}
+.teeth span::after{content:"";position:absolute;left:50%;bottom:-12px;width:14px;height:16px;background:inherit;border-radius:0 0 8px 8px;transform:translateX(-50%)}
+.teeth span.spark{background:var(--sun);transform:translateY(-6px) rotate(-4deg)}
+.teeth-msg{text-align:center;font-weight:700;color:var(--sun);min-height:1.6em}
+
+/* ===== Cómo trabajamos ===== */
+.how{background:var(--pine);color:#fff}
+.how h2{color:#fff}
+.how h2 em{color:#fff;background:linear-gradient(transparent 62%,rgba(243,180,67,.55) 62%)}
+.how .lead{color:#a9c4bf}
+.how .eyebrow{color:var(--sun)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.4rem;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:1.8rem 1.6rem}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--deep);font:800 1.05rem var(--sans);margin-bottom:1.1rem}
+.step h3{color:#fff}
+.step p{color:#a9c4bf;font-size:.94rem;margin-top:.4rem}
+
+/* ===== Reserva ===== */
+.book-sec{background:var(--mint)}
+.book{display:grid;grid-template-columns:1.25fr .75fr;gap:1.4rem;margin-top:3rem;align-items:start}
+@media(max-width:980px){.book{grid-template-columns:1fr}}
+.card{background:#fff;color:var(--text);border-radius:26px;padding:2rem;border:1px solid rgba(14,59,57,.08)}
+@media(max-width:560px){.card{padding:1.4rem}}
+.fs{border:0;margin-bottom:1.8rem}
+.fs legend{font-weight:800;color:var(--pine);margin-bottom:.8rem;display:flex;gap:.6rem;align-items:center}
+.fs legend span{width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--deep);display:grid;place-items:center;font-size:.8rem}
+.chips,.days{display:flex;flex-wrap:wrap;gap:.5rem}
+.days{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:thin}
+.chip{font:600 .9rem var(--sans);padding:.6rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--pine);cursor:pointer;transition:.15s}
+.chip:hover:not(:disabled){border-color:var(--pine)}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.days .chip{flex:none;display:flex;flex-direction:column;align-items:center;min-width:70px;font-size:.78rem;text-transform:capitalize}
+.days .chip strong{font-size:1.25rem;line-height:1.2}
+.days .chip small{font-size:.72rem;opacity:.75}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+@media(max-width:560px){.bands{grid-template-columns:1fr}}
+.bands .chip{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.85rem 1rem}
+.bands .chip small{font-weight:500;opacity:.75;font-size:.8rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.grid2 label{display:flex;flex-direction:column;gap:.35rem;font-size:.86rem;font-weight:700;color:var(--pine)}
+.grid2 .full{grid-column:1/-1}
+input,textarea{font:500 1rem var(--sans);padding:.85rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--cream);color:var(--text);width:100%;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--pine);background:#fff}
+input.bad{border-color:#dc2626;background:#fef2f2}
+.summary{position:sticky;top:96px}
+.prog{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;color:var(--muted)}
+.prog-bar{height:6px;border-radius:6px;background:var(--sand);margin:.5rem 0 1.4rem;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:25%;background:var(--sun);border-radius:6px;transition:width .35s}
+.sum-list{list-style:none;display:grid;gap:.6rem;margin-bottom:1.4rem}
+.sum-list li{display:grid;grid-template-columns:24px 70px 1fr;gap:.5rem;align-items:center;font-size:.92rem;padding:.6rem .7rem;border-radius:12px;background:var(--cream)}
+.sum-list .ok{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.7rem;color:transparent}
+.sum-list li.done .ok{background:var(--pine);border-color:var(--pine);color:#fff}
+.sum-list .lbl{color:var(--muted);font-weight:600}
+.sum-list .val{font-weight:700;color:var(--pine);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.consent{display:flex;gap:.6rem;font-size:.84rem;color:var(--muted);margin-bottom:1.1rem;align-items:flex-start;cursor:pointer}
+.consent input{width:18px;height:18px;flex:none;margin-top:.15rem;accent-color:var(--pine)}
+#sendBtn{width:100%}
+#sendBtn.pending{background:var(--sand);color:var(--muted);box-shadow:none}
+.err{color:#b91c1c;font-size:.88rem;font-weight:600;margin-top:.7rem;min-height:1.2em}
+.alt{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+.alt a{font-weight:700;color:var(--pine)}
+.done-box{text-align:center;display:grid;gap:.8rem;justify-items:center}
+.done-box .big{width:66px;height:66px;border-radius:50%;background:var(--pine);color:var(--sun);display:grid;place-items:center;font-size:1.8rem;font-weight:800}
+.done-box h3{font:400 1.7rem var(--serif)}
+.done-box p{color:var(--muted);font-size:.95rem}
+.done-box .btn{width:100%}
+
+/* ===== FAQ ===== */
+.faq{max-width:820px;margin:3rem auto 0;display:grid;gap:.8rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem;transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 20px 40px -30px rgba(10,41,40,.45)}
+.faq summary{font-weight:700;color:var(--pine);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-size:1.2rem;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--sun)}
+.faq p{color:var(--muted);margin-top:.8rem}
+.faq a{font-weight:700;color:var(--pine)}
+
+/* ===== Contacto ===== */
+.contact-sec{background:var(--sand)}
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.4rem;margin-top:3rem}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+.contact.solo{grid-template-columns:1fr}
+.hours h3{margin-bottom:1rem}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours td:last-child{text-align:right;font-weight:700;color:var(--pine)}
+.hours tr.closed td:last-child{color:#9aa6a4;font-weight:500}
+.hours tr.today td{color:var(--pine);font-weight:800}
+.hours tr.today td:first-child::after{content:" · hoy";color:var(--sun-2);font-weight:700}
+.hours .next{margin-top:1rem;font-size:.92rem;color:var(--muted)}
+.cinfo{display:grid;gap:1rem;margin-bottom:1.4rem}
+.cinfo>div{display:flex;gap:.9rem;align-items:center}
+.cinfo .ico{width:44px;height:44px;border-radius:14px}
+.cinfo .ico svg{width:22px;height:22px}
+.cinfo small{display:block;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#93a19f}
+.cinfo span,.cinfo a{font-weight:700;color:var(--pine);text-decoration:none}
+.map{border-radius:20px;overflow:hidden;aspect-ratio:16/8;background:var(--mint);margin-bottom:1.2rem}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.crow{display:flex;gap:.6rem;flex-wrap:wrap}
+.crow .btn{padding:.8rem 1.2rem;font-size:.92rem}
+.pay{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.pay span{font-size:.82rem;font-weight:700;padding:.35rem .75rem;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--pine-2)}
+
+/* ===== CTA + footer ===== */
+.cta{padding:90px 0}
+.cta-box{background:var(--sun);border-radius:32px;padding:3.2rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-box::after{content:"";position:absolute;right:-60px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.25)}
+.cta-box h2{font-size:clamp(1.9rem,3.6vw,2.8rem);color:var(--deep)}
+.cta-box p{color:#5a3d08;margin-top:.5rem;font-weight:600}
+.cta-box .btns{display:flex;gap:.7rem;flex-wrap:wrap;position:relative;z-index:1}
+.cta-box .btn-ghost{color:var(--deep);border-color:rgba(10,41,40,.35);background:rgba(255,255,255,.25)}
+footer{background:var(--deep);color:#a9c4bf;padding:2.4rem 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none;font-weight:600}
+
+.mobile-cta{display:none}
+@media(max-width:700px){
+  .mobile-cta{display:flex;gap:.5rem;position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:60;background:rgba(251,249,244,.96);backdrop-filter:blur(10px);padding:.5rem;border-radius:999px;box-shadow:0 16px 40px -14px rgba(10,41,40,.5);transform:translateY(140%);transition:transform .3s}
+  .mobile-cta.show{transform:none}
+  .mobile-cta .btn{flex:1;padding:.85rem 1rem}
+  body{padding-bottom:84px}
+}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--sun-2);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Plaza de Andalucía, 6 · <b>Rivas-Vaciamadrid</b></span>
+    <span class="status js-status js-needs-hours" hidden></span>
+    <span class="js-needs-tel" hidden>Cita: <a class="js-tel" href="#"></a></span>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Clínica Dental Dra. Jiménez, inicio">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5.2C10.4 3.9 8.6 3.4 7 3.6 4.3 4 3 6.2 3 8.7c0 2.2.8 4 1.4 6 .6 2 .9 4.3 1.6 5.6.5.9 1.6.9 2 0 .6-1.3.8-3.4 1.6-4.6.4-.6.8-.9 1.4-.9h2c.6 0 1 .3 1.4.9.8 1.2 1 3.3 1.6 4.6.4.9 1.5.9 2 0 .7-1.3 1-3.6 1.6-5.6.6-2 1.4-3.8 1.4-6 0-2.5-1.3-4.7-4-5.1-1.6-.2-3.4.3-5 1.6Z"/></svg></span>
+      <span><strong>Dra. Jiménez</strong><small>Clínica dental</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tratamientos">Tratamientos</a></li>
+      <li><a href="#doctora">La doctora</a></li>
+      <li><a href="#peques">Niños</a></li>
+      <li><a href="#faq">Dudas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#reserva" class="btn btn-pine">Pedir cita</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.2 8.6 2 9.3l5.5 4.8L5.8 21 12 17.3 18.2 21l-1.7-6.9L22 9.3l-7.2-.7Z"/></svg> Dentista para toda la familia en Rivas</span>
+      <h1>Sonrisas sanas, de los <em>3 a los 99</em> años.</h1>
+      <p class="sub">En la Clínica Dental Dra. Jiménez te atiende siempre la misma doctora, desde la primera revisión de tus hijos hasta tu ortodoncia invisible o tus implantes. Sin prisas y con un presupuesto claro.</p>
+      <div class="hero-ctas">
+        <a href="#reserva" class="btn btn-primary">Pedir cita
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#tratamientos" class="btn btn-line">Ver tratamientos</a>
+      </div>
+      <div class="facts">
+        <div><b>Primera visita</b>gratuita</div>
+        <div><b>Niños y adultos</b>de cualquier edad</div>
+        <div><a href="#contacto"><b>Plaza de Andalucía, 6</b>Rivas-Vaciamadrid</a></div>
+      </div>
+    </div>
+    <div class="visit reveal">
+      <div class="visit-card">
+        <span class="tag">Tu primera visita</span>
+        <h3>Así empezamos contigo</h3>
+        <p>Una cita tranquila para conocerte, revisar tu boca y resolver todas tus dudas.</p>
+        <ul class="vlist">
+          <li><span class="n">1</span><span>Revisión completa<small>Dientes, encías y mordida</small></span></li>
+          <li><span class="n">2</span><span>Diagnóstico explicado<small>Con palabras claras, sin tecnicismos</small></span></li>
+          <li><span class="n">3</span><span>Plan y presupuesto<small>Por escrito, sin compromiso</small></span></li>
+        </ul>
+        <div class="price"><span>Primera visita<br>de odontología</span><b>0 €</b></div>
+      </div>
+      <div class="float f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></span><span><b>Dentista infantil</b>Revisiones sin miedo</span></div>
+      <div class="float f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span><b>Tarjeta o efectivo</b>Pago cómodo</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="strip" aria-label="Por qué elegirnos">
+  <div class="wrap">
+    <div class="strip-box reveal">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 .9-3.8 2.5-4.6 2 .3 3.5 2.2 3.5 4.6"/></svg><p><b>Toda la familia</b><span>Peques, adultos y mayores en la misma clínica.</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><p><b>Siempre la misma doctora</b><span>Conoce tu historial y te acompaña en cada paso.</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg><p><b>Presupuesto claro</b><span>Sabes lo que cuesta antes de empezar.</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><p><b>En pleno Rivas</b><span>Plaza de Andalucía, a pie de calle.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tratamientos">
+  <div class="wrap">
+    <div class="thead">
+      <div>
+        <span class="eyebrow">Tratamientos</span>
+        <h2>Todo lo que tu boca <em>necesita</em>.</h2>
+        <p class="lead">Más de 25 tratamientos de odontología integral, sin tener que ir de una clínica a otra.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar tratamientos">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" data-f="general" aria-pressed="false">General</button>
+        <button type="button" data-f="orto" aria-pressed="false">Ortodoncia</button>
+        <button type="button" data-f="estetica" aria-pressed="false">Estética</button>
+        <button type="button" data-f="cirugia" aria-pressed="false">Implantes y cirugía</button>
+      </div>
+    </div>
+    <div class="tgrid" id="tgrid">
+      <article class="tcard reveal" data-c="general">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.2C10.4 3.9 8.6 3.4 7 3.6 4.3 4 3 6.2 3 8.7c0 4.6 2.4 8 3 11.6.2 1 1.6 1 2 0l1.2-4.5c.4-1.2 1.4-1.8 2.8-1.8s2.4.6 2.8 1.8l1.2 4.5c.4 1 1.8 1 2 0 .6-3.6 3-7 3-11.6 0-2.5-1.3-4.7-4-5.1-1.6-.2-3.4.3-5 1.6Z"/></svg></span>
+        <span class="tg">General</span>
+        <h3>Revisión y limpieza</h3>
+        <p>Revisiones periódicas, limpieza dental y tartrectomía para mantener dientes y encías sanos.</p>
+        <ul><li>Revisión</li><li>Limpieza</li><li>Ortopantomografía</li></ul>
+        <a data-book="Revisión y limpieza">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="general">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <span class="tg">General</span>
+        <h3>Empastes y endodoncias</h3>
+        <p>Tratamos la caries a tiempo y salvamos dientes dañados con endodoncia y reconstrucción.</p>
+        <ul><li>Empaste</li><li>Endodoncia</li><li>Reconstrucción</li></ul>
+        <a data-book="Dolor o caries">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="orto">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10c3-2 6-3 9-3s6 1 9 3"/><path d="M3 14c3 2 6 3 9 3s6-1 9-3"/><rect x="6" y="9" width="3" height="3" rx=".6"/><rect x="10.5" y="8.4" width="3" height="3" rx=".6"/><rect x="15" y="9" width="3" height="3" rx=".6"/></svg></span>
+        <span class="tg">Ortodoncia</span>
+        <h3>Ortodoncia invisible</h3>
+        <p>Alineadores Invisalign transparentes y cómodos para corregir tu sonrisa sin brackets visibles.</p>
+        <ul><li>Invisalign</li><li>Adultos</li></ul>
+        <a data-book="Ortodoncia">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="orto">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></span>
+        <span class="tg">Ortodoncia</span>
+        <h3>Ortodoncia infantil y adultos</h3>
+        <p>Corregimos la mordida a cualquier edad. En niños, actuar pronto evita tratamientos más largos.</p>
+        <ul><li>Infantil</li><li>Adultos</li></ul>
+        <a data-book="Ortodoncia">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="estetica">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></span>
+        <span class="tg">Estética</span>
+        <h3>Blanqueamiento dental</h3>
+        <p>Recupera el tono natural de tus dientes con un blanqueamiento seguro y supervisado.</p>
+        <ul><li>Blanqueamiento</li></ul>
+        <a data-book="Estética dental">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="estetica">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9c2.5-1.3 5.2-2 8-2s5.5.7 8 2c-.5 5-3.6 9-8 9s-7.5-4-8-9Z"/><path d="M8 8.2V12M12 7.5v4.8M16 8.2V12"/></svg></span>
+        <span class="tg">Estética</span>
+        <h3>Carillas</h3>
+        <p>Carillas de composite o de porcelana para mejorar forma, color y tamaño de tus dientes.</p>
+        <ul><li>Composite</li><li>Porcelana</li></ul>
+        <a data-book="Estética dental">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="cirugia">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 6H9Z"/><path d="M10 9v3M14 9v3M9.5 12h5l-1 3h-3ZM11 15l.5 3h1l.5-3M10.5 18h3l-.7 3h-1.6Z"/></svg></span>
+        <span class="tg">Implantes</span>
+        <h3>Implantes dentales</h3>
+        <p>Sustituye los dientes que faltan con implantes fijos que se ven y se sienten como los tuyos.</p>
+        <ul><li>Implantes</li><li>Prótesis sobre implantes</li></ul>
+        <a data-book="Implantes">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="cirugia">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9c2.5-1.3 5.2-2 8-2s5.5.7 8 2"/><path d="M5 9.5v3a7 7 0 0 0 14 0v-3"/><path d="M9 13h.01M12 13.5h.01M15 13h.01"/></svg></span>
+        <span class="tg">Prótesis</span>
+        <h3>Prótesis dentales</h3>
+        <p>Prótesis fijas y removibles a medida para volver a comer y sonreír con seguridad.</p>
+        <ul><li>Removible</li><li>Fija</li><li>Férula de descarga</li></ul>
+        <a data-book="Prótesis">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-c="cirugia">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5H4.5v-6Z"/><path d="m12 6 6 6"/></svg></span>
+        <span class="tg">Cirugía oral</span>
+        <h3>Extracciones y encías</h3>
+        <p>Extracciones (incluidas muelas del juicio), curetajes y cirugía de encías con la máxima delicadeza.</p>
+        <ul><li>Muelas del juicio</li><li>Curetaje</li><li>Encías</li></ul>
+        <a data-book="Cirugía oral">Pedir cita →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="doc-sec" id="doctora">
+  <div class="wrap doc">
+    <div class="portrait reveal" role="img" aria-label="Ilustración de la Dra. Jiménez">
+      <span class="ini">Dra. Jiménez</span>
+      <svg class="big" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="100" cy="72" r="34" fill="#fbf9f4"/>
+        <path d="M66 70c0-22 15-36 34-36s34 14 34 36c-8-10-20-16-34-16s-26 6-34 16Z" fill="currentColor"/>
+        <path d="M40 188c0-38 27-64 60-64s60 26 60 64" fill="#fbf9f4"/>
+        <path d="M84 126l16 24 16-24"/>
+        <path d="M74 132c-4 14-4 26 2 34m50-34c4 14 2 26-6 34"/>
+        <circle cx="120" cy="170" r="7"/>
+        <path d="M90 80c3 4 17 4 20 0"/>
+      </svg>
+      <div class="cred"><span><b>Colegiada</b>nº 28010213</span><span><b>Licenciada</b>Univ. Europea de Madrid</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">La doctora</span>
+      <h2>Dra. Mavel Yamilka <em>Jiménez</em></h2>
+      <p class="role">Dentista general y dentista infantil</p>
+      <p class="quote">Una sola doctora que conoce tu historial y te explica cada opción antes de empezar.</p>
+      <p class="lead">La Dra. Jiménez dirige la clínica y atiende personalmente a cada paciente. Su formación en odontología integral le permite tratar desde la primera revisión de un niño hasta un tratamiento completo con implantes.</p>
+      <div class="specs">
+        <div><i></i>Ortodoncia</div>
+        <div><i></i>Implantología</div>
+        <div><i></i>Prótesis dental</div>
+        <div><i></i>Odontología integral</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="peques">
+  <div class="wrap kids">
+    <div class="reveal">
+      <span class="eyebrow">Para los peques</span>
+      <h2>Su primer dentista, <em>sin miedo</em>.</h2>
+      <p class="lead">Como dentista infantil, la doctora sabe que lo más importante es que los niños vengan a gusto. Vamos poco a poco, les explicamos todo jugando y enseñamos a toda la familia a cuidar sus dientes en casa.</p>
+      <div class="age">
+        <div><b>3 años</b><p><strong>Primera revisión</strong>Para que se familiaricen con la consulta antes de que haya problemas.</p></div>
+        <div><b>6–7 años</b><p><strong>Revisión de la mordida</strong>Es el mejor momento para detectar si va a necesitar ortodoncia.</p></div>
+        <div><b>Cada año</b><p><strong>Revisión y limpieza</strong>Para frenar la caries a tiempo y mantener una sonrisa sana.</p></div>
+      </div>
+    </div>
+    <div class="kid-art reveal">
+      <h3>¡Toca un diente!</h3>
+      <p>Así de limpios quedan después de la revisión. Pasa el dedo o el ratón por encima.</p>
+      <div class="teeth" id="teeth" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="teeth-msg" id="teethMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <span class="eyebrow">Cómo trabajamos</span>
+    <h2>Cuatro pasos, <em>cero sorpresas</em>.</h2>
+    <p class="lead">Así es el camino desde que pides cita hasta que sales sonriendo.</p>
+    <div class="steps">
+      <div class="step reveal"><h3>Pides cita</h3><p>Desde esta web, en un minuto. Te confirmamos el día y la hora.</p></div>
+      <div class="step reveal"><h3>Te revisamos</h3><p>Primera visita gratuita: exploración completa y escuchamos qué te preocupa.</p></div>
+      <div class="step reveal"><h3>Te lo explicamos</h3><p>Diagnóstico claro, opciones de tratamiento y presupuesto por escrito.</p></div>
+      <div class="step reveal"><h3>Te cuidamos</h3><p>Tratamiento sin prisas y revisiones para que el resultado dure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="book-sec" id="reserva">
+  <div class="wrap">
+    <span class="eyebrow">Pedir cita</span>
+    <h2>Pide tu cita <em>en un minuto</em>.</h2>
+    <p class="lead">Dinos el motivo, el día y la franja que prefieres. Te contactaremos para confirmar la hora exacta.</p>
+    <div class="book">
+      <form class="card reveal" id="bookForm" novalidate>
+        <fieldset class="fs">
+          <legend><span>1</span>Motivo de la visita</legend>
+          <div class="chips" id="types">
+            <button type="button" class="chip" data-type="Primera visita" aria-pressed="true">Primera visita</button>
+            <button type="button" class="chip" data-type="Revisión y limpieza" aria-pressed="false">Revisión y limpieza</button>
+            <button type="button" class="chip" data-type="Dolor o caries" aria-pressed="false">Dolor o caries</button>
+            <button type="button" class="chip" data-type="Revisión infantil" aria-pressed="false">Revisión infantil</button>
+            <button type="button" class="chip" data-type="Ortodoncia" aria-pressed="false">Ortodoncia</button>
+            <button type="button" class="chip" data-type="Implantes" aria-pressed="false">Implantes</button>
+            <button type="button" class="chip" data-type="Prótesis" aria-pressed="false">Prótesis</button>
+            <button type="button" class="chip" data-type="Estética dental" aria-pressed="false">Estética dental</button>
+            <button type="button" class="chip" data-type="Cirugía oral" aria-pressed="false">Cirugía oral</button>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend><span>2</span>Día preferido</legend>
+          <div class="days" id="days"></div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend><span>3</span>Franja horaria</legend>
+          <div class="bands" id="bands">
+            <button type="button" class="chip" data-band="Mañana" aria-pressed="false">Mañana<small>Antes de las 14:00</small></button>
+            <button type="button" class="chip" data-band="Tarde" aria-pressed="false">Tarde<small>Después de las 16:00</small></button>
+            <button type="button" class="chip" data-band="Indiferente" aria-pressed="false">Me da igual<small>La primera libre</small></button>
+          </div>
+        </fieldset>
+        <fieldset class="fs" style="margin-bottom:0">
+          <legend><span>4</span>Tus datos</legend>
+          <div class="grid2">
+            <label>Nombre y apellidos<input id="fName" autocomplete="name" required></label>
+            <label>Teléfono<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label class="full">Comentario (opcional)<textarea id="fNote" rows="2" placeholder="Por ejemplo: la cita es para mi hijo de 5 años, o tengo dolor en una muela."></textarea></label>
+          </div>
+        </fieldset>
+      </form>
+      <aside class="card summary reveal" aria-live="polite">
+        <div id="bkForm">
+          <div class="prog"><span id="progTxt">Paso 2 de 4</span><span id="progPct">25%</span></div>
+          <div class="prog-bar"><i id="progBar"></i></div>
+          <ul class="sum-list">
+            <li id="cType" class="done"><span class="ok">✓</span><span class="lbl">Motivo</span><span class="val" id="sType"></span></li>
+            <li id="cDay"><span class="ok">✓</span><span class="lbl">Día</span><span class="val" id="sDay"></span></li>
+            <li id="cBand"><span class="ok">✓</span><span class="lbl">Franja</span><span class="val" id="sBand"></span></li>
+            <li id="cData"><span class="ok">✓</span><span class="lbl">Datos</span><span class="val" id="sData"></span></li>
+          </ul>
+          <label class="consent"><input type="checkbox" id="fConsent"> <span>Acepto que la clínica use mis datos únicamente para gestionar esta cita, según su <a href="#" onclick="return false">política de privacidad</a>.</span></label>
+          <button type="button" class="btn btn-primary pending" id="sendBtn"><span id="sendTxt">Completa los pasos para enviar</span></button>
+          <p class="err" id="err" role="alert"></p>
+          <p class="alt js-needs-tel" hidden>¿Prefieres llamar? <a class="js-tel" href="#"></a></p>
+        </div>
+        <div class="done-box" id="bkDone" hidden>
+          <div class="big">✓</div>
+          <h3>¡Solicitud preparada!</h3>
+          <p id="doneTxt"></p>
+          <a class="btn btn-primary" id="reopenBtn" href="#" target="_blank" rel="noopener">Abrir de nuevo</a>
+          <button type="button" class="btn btn-line" id="newBtn">Pedir otra cita</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos tus <em>dudas</em>.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Cuánto cuesta la primera visita?</summary><p>La primera visita de odontología es gratuita. Te revisamos, te explicamos lo que vemos y, si hace falta tratamiento, te damos el presupuesto por escrito, sin compromiso.</p></details>
+      <details><summary>¿Trabajáis con seguros dentales?</summary><p>No. Somos una clínica privada y no trabajamos con aseguradoras. A cambio, te damos un presupuesto cerrado antes de empezar, para que sepas exactamente lo que vas a pagar.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p>En efectivo o con tarjeta, como te resulte más cómodo.</p></details>
+      <details><summary>¿A partir de qué edad traigo a mi hijo?</summary><p>Recomendamos la primera revisión hacia los 3 años, o antes si notas manchas, dolor o algo que te preocupe. La doctora es dentista infantil y está acostumbrada a tratar con los más pequeños.</p></details>
+      <details><summary>¿Hacéis Invisalign?</summary><p>Sí. Ofrecemos ortodoncia invisible con Invisalign para adultos, además de ortodoncia infantil. En la primera visita valoramos tu caso y te contamos qué opción encaja mejor contigo.</p></details>
+      <details><summary>Me falta un diente, ¿qué opciones tengo?</summary><p>Según tu caso, un implante, un puente o una prótesis removible. Te explicamos los pros y contras de cada opción y su precio para que decidas con calma.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow">Dónde estamos</span>
+    <h2>En la <em>Plaza de Andalucía</em>.</h2>
+    <div class="contact" id="contactGrid">
+      <div class="card hours reveal js-needs-hours" hidden>
+        <h3>Horario</h3>
+        <table id="hoursTable"></table>
+        <p class="next" id="nextChange"></p>
+      </div>
+      <div class="card reveal">
+        <div class="cinfo">
+          <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><p><small>Dirección</small><span>Plaza de Andalucía, 6, bajo A · 28523 Rivas-Vaciamadrid (Madrid)</span></p></div>
+          <div class="js-needs-tel" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><p><small>Teléfono</small><a class="js-tel" href="#"></a></p></div>
+          <div class="js-needs-mail" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><p><small>Email</small><a class="js-mail" href="#"></a></p></div>
+        </div>
+        <div class="map"><iframe id="map" title="Mapa de la Clínica Dental Dra. Jiménez" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="crow">
+          <a class="btn btn-pine js-maps" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn-line js-tel-ico js-needs-tel" href="#" hidden>Llamar</a>
+          <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+        </div>
+        <div class="pay"><span>Pago en efectivo</span><span>Pago con tarjeta</span><span>Clínica privada</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>¿Hace tiempo que no vas al dentista?</h2>
+        <p>La primera visita es gratis. Ven a conocernos sin compromiso.</p>
+      </div>
+      <div class="btns">
+        <a href="#reserva" class="btn btn-pine">Pedir cita</a>
+        <a href="#" class="btn btn-ghost js-tel-ico js-needs-tel" hidden>Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Clínica Dental Dra. Jiménez · Rivas-Vaciamadrid · Propuesta de diseño</span>
+    <span>Plaza de Andalucía, 6, bajo A<span class="js-needs-tel" hidden> · <a class="js-tel" href="#"></a></span></span>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a href="#" class="btn btn-line js-tel-ico js-needs-tel" hidden>Llamar</a>
+  <a href="#" class="btn btn-line js-maps js-no-tel" target="_blank" rel="noopener">Cómo llegar</a>
+  <a href="#reserva" class="btn btn-primary">Pedir cita</a>
+</div>
+
+<script>
+// ===== Configuración de la clínica =====
+// Rellena teléfono, email, WhatsApp y horario cuando los tengas: los bloques
+// que dependen de ellos aparecen solos. Si están vacíos, se ocultan.
+const CONFIG = {
+  nombre: "Clínica Dental Dra. Jiménez",
+  telefono: "",          // p. ej. "912 345 678"
+  email: "",             // p. ej. "clinica@ejemplo.com"
+  whatsapp: "",          // móvil con prefijo, solo dígitos: "34600000000"
+  direccion: "Plaza de Andalucía 6, 28523 Rivas-Vaciamadrid",
+  coords: "40.3642323,-3.5484912",
+  // 0=domingo ... 6=sábado. Tramos [apertura, cierre] "HH:MM". Vacío {} = se oculta.
+  horario: {},
+  festivos: [],          // fechas cerradas "AAAA-MM-DD"
+  diasVista: 14          // días laborables que se ofrecen en la reserva
+};
+
+const $ = id => document.getElementById(id);
+const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+const hh = s => s.replace(/^0/,"");
+const DOW = ["dom","lun","mar","mié","jue","vie","sáb"];
+const MON = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const LONG = d => d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const HAS_HOURS = Object.keys(CONFIG.horario).length > 0;
+const isOpenDay = d => !CONFIG.festivos.includes(iso(d)) && (HAS_HOURS ? !!CONFIG.horario[d.getDay()] : d.getDay() >= 1 && d.getDay() <= 5);
+const telHref = t => "tel:+34" + t.replace(/\D/g,"");
+const show = (sel, on) => document.querySelectorAll(sel).forEach(el => el.hidden = !on);
+
+// ===== Datos de contacto =====
+(function(){
+  const tel = CONFIG.telefono.trim(), mail = CONFIG.email.trim();
+  document.querySelectorAll(".js-tel").forEach(a => { a.textContent = tel; a.href = telHref(tel); });
+  document.querySelectorAll(".js-tel-ico").forEach(a => a.href = telHref(tel));
+  document.querySelectorAll(".js-mail").forEach(a => { a.textContent = mail; a.href = "mailto:" + mail; });
+  show(".js-needs-tel", !!tel);
+  show(".js-no-tel", !tel);
+  show(".js-needs-mail", !!mail);
+  show(".js-needs-hours", HAS_HOURS);
+  if (!HAS_HOURS) $("contactGrid").classList.add("solo");
+  const q = encodeURIComponent(CONFIG.nombre + ", " + CONFIG.direccion);
+  document.querySelectorAll(".js-maps").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=" + q);
+  $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.coords) + "&z=17&output=embed";
+  document.querySelectorAll(".js-wa").forEach(a => {
+    if (CONFIG.whatsapp) { a.href = "https://wa.me/" + CONFIG.whatsapp; a.hidden = false; }
+  });
+  $("year").textContent = new Date().getFullYear();
+})();
+
+// ===== Horario en vivo (solo si hay horario configurado) =====
+function renderHours(){
+  if (!HAS_HOURS) return;
+  const now = new Date(), today = now.getDay(), t = now.getHours()*60+now.getMinutes();
+  const table = $("hoursTable"); table.innerHTML = "";
+  [1,2,3,4,5,6,0].forEach(d => {
+    const tr = document.createElement("tr"), r = CONFIG.horario[d];
+    if (!r) tr.classList.add("closed");
+    if (d === today) tr.classList.add("today");
+    tr.innerHTML = "<td></td><td></td>";
+    tr.cells[0].textContent = DIAS[d];
+    tr.cells[1].textContent = r ? r.map(([a,b]) => hh(a)+" – "+hh(b)).join(" · ") : "Cerrado";
+    table.appendChild(tr);
+  });
+  const ranges = CONFIG.festivos.includes(iso(now)) ? [] : (CONFIG.horario[today] || []);
+  const cur = ranges.find(([a,b]) => t>=toMin(a) && t<toMin(b));
+  let badge, detail;
+  if (cur) {
+    badge = "Abierto ahora";
+    detail = `Abierto · <b>cierra a las ${hh(cur[1])}</b>`;
+  } else {
+    let next = null;
+    for (let i = 0; i < 15 && !next; i++) {
+      const day = new Date(now); day.setDate(now.getDate()+i);
+      if (CONFIG.festivos.includes(iso(day))) continue;
+      const r = (CONFIG.horario[day.getDay()]||[]).find(([a]) => i > 0 || toMin(a) > t);
+      if (r) next = { i, d: day.getDay(), h: hh(r[0]) };
+    }
+    badge = "Cerrado ahora";
+    const cuando = !next ? "" : next.i === 0 ? "hoy" : next.i === 1 ? "mañana" : "el " + DIAS[next.d].toLowerCase();
+    detail = next ? `Cerrado · <b>abre ${cuando} a las ${next.h}</b>` : "Cerrado";
+  }
+  document.querySelectorAll(".js-status").forEach(el => {
+    el.className = "status js-status " + (cur ? "open" : "closed");
+    el.innerHTML = "<i></i>" + detail.replace(/<\/?b>/g,"");
+  });
+  $("nextChange").innerHTML = detail;
+}
+renderHours(); setInterval(renderHours, 60000);
+
+// ===== Filtro de tratamientos =====
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".tcard").forEach(c => c.classList.toggle("hide", f !== "all" && c.dataset.c !== f));
+}));
+
+// ===== Reserva =====
+const state = { type: "Primera visita", day: null, band: null };
+function pressOnly(container, btn){ container.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === btn)); }
+
+$("types").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  pressOnly($("types"), b); state.type = b.dataset.type; update();
+});
+document.querySelectorAll("[data-book]").forEach(a => a.addEventListener("click", () => {
+  const b = [...$("types").querySelectorAll(".chip")].find(c => c.dataset.type === a.dataset.book);
+  if (b) { pressOnly($("types"), b); state.type = b.dataset.type; update(); }
+  $("reserva").scrollIntoView({ behavior: "smooth" });
+}));
+
+(function buildDays(){
+  const box = $("days"); let d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+1);
+  let n = 0, guard = 0;
+  while (n < CONFIG.diasVista && guard++ < 60) {
+    if (isOpenDay(d)) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
+      b.dataset.date = iso(d);
+      b.innerHTML = `<span>${DOW[d.getDay()]}</span><strong>${d.getDate()}</strong><small>${MON[d.getMonth()]}</small>`;
+      b.setAttribute("aria-label", LONG(d));
+      box.appendChild(b); n++;
+    }
+    d.setDate(d.getDate()+1);
+  }
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    pressOnly(box, b);
+    const [y,m,dd] = b.dataset.date.split("-").map(Number);
+    state.day = new Date(y, m-1, dd); update();
+  });
+})();
+
+$("bands").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  pressOnly($("bands"), b); state.band = b.dataset.band; update();
+});
+["fName","fPhone"].forEach(id => $(id).addEventListener("input", () => { $(id).classList.remove("bad"); update(); }));
+$("fConsent").addEventListener("change", update);
+
+const validPhone = v => v.replace(/\D/g,"").length >= 9;
+function update(){
+  const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
+  const dataOk = name.length > 1 && validPhone(phone);
+  $("sType").textContent = state.type;
+  $("sDay").textContent = state.day ? cap(LONG(state.day)) : "—";
+  $("sBand").textContent = state.band || "—";
+  $("sData").textContent = dataOk ? name : "—";
+  $("cDay").classList.toggle("done", !!state.day);
+  $("cBand").classList.toggle("done", !!state.band);
+  $("cData").classList.toggle("done", dataOk);
+  const steps = 1 + !!state.day + !!state.band + dataOk;
+  const pct = steps * 25;
+  $("progBar").style.width = pct + "%";
+  $("progPct").textContent = pct + "%";
+  $("progTxt").textContent = steps === 4 ? "¡Todo listo!" : `Paso ${steps+1} de 4`;
+  const ready = steps === 4 && $("fConsent").checked;
+  $("sendBtn").classList.toggle("pending", !ready);
+  $("sendTxt").textContent = steps < 4 ? "Completa los pasos para enviar" : !$("fConsent").checked ? "Acepta la política de privacidad" : CONFIG.whatsapp ? "Enviar por WhatsApp" : "Enviar solicitud";
+  $("err").textContent = "";
+}
+
+function buildMsg(){
+  const lines = [
+    `Hola, quería pedir cita en ${CONFIG.nombre}.`,
+    `Motivo: ${state.type}`,
+    `Día preferido: ${cap(LONG(state.day))}`,
+    `Franja: ${state.band}`,
+    `Nombre: ${$("fName").value.trim()}`,
+    `Teléfono: ${$("fPhone").value.trim()}`
+  ];
+  const note = $("fNote").value.trim();
+  if (note) lines.push(`Comentario: ${note}`);
+  return lines.join("\n");
+}
+
+$("sendBtn").addEventListener("click", () => {
+  const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
+  if (!state.day) return $("err").textContent = "Elige un día.";
+  if (!state.band) return $("err").textContent = "Elige una franja horaria.";
+  if (name.length < 2) { $("fName").classList.add("bad"); $("fName").focus(); return $("err").textContent = "Escribe tu nombre."; }
+  if (!validPhone(phone)) { $("fPhone").classList.add("bad"); $("fPhone").focus(); return $("err").textContent = "Revisa el teléfono: necesitamos al menos 9 dígitos."; }
+  if (!$("fConsent").checked) return $("err").textContent = "Acepta la política de privacidad para continuar.";
+  let url = "", txt = "";
+  if (CONFIG.whatsapp) {
+    url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMsg())}`;
+    txt = "Se ha abierto WhatsApp con tu mensaje listo. Envíalo y te confirmaremos la hora.";
+  } else if (CONFIG.email) {
+    url = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Solicitud de cita · " + state.type)}&body=${encodeURIComponent(buildMsg())}`;
+    txt = "Se ha abierto tu correo con el mensaje listo. Envíalo y te llamaremos para confirmar la hora.";
+  } else {
+    txt = "Hemos recibido tu solicitud. Te llamaremos para confirmar la hora.";
+  }
+  $("reopenBtn").hidden = !url;
+  if (url) { $("reopenBtn").href = url; window.open(url, "_blank", "noopener"); }
+  $("doneTxt").textContent = txt;
+  $("bkForm").hidden = true; $("bkDone").hidden = false;
+});
+$("newBtn").addEventListener("click", () => {
+  $("bookForm").reset(); $("fConsent").checked = false;
+  state.day = null; state.band = null;
+  $("days").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+  $("bands").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+  $("bkDone").hidden = true; $("bkForm").hidden = false; update();
+});
+update();
+
+// ===== Dientes interactivos =====
+(function(){
+  const msgs = ["¡Brillante!","¡Sin caries!","¡Qué limpio!","¡Choca esos cinco!","¡Muy bien cepillado!","¡Sonrisa de 10!"];
+  const box = $("teeth"); let k = 0;
+  box.querySelectorAll("span").forEach(s => {
+    const go = () => { s.classList.add("spark"); $("teethMsg").textContent = msgs[k++ % msgs.length]; setTimeout(() => s.classList.remove("spark"), 700); };
+    s.addEventListener("mouseenter", go); s.addEventListener("click", go);
+  });
+})();
+
+// ===== Scroll: progreso, nav, CTA móvil, enlaces activos =====
+const secs = [...document.querySelectorAll("section[id]")];
+const links = [...document.querySelectorAll(".nav-links a")];
+function onScroll(){
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.transform = `scaleX(${h > 0 ? y/h : 0})`;
+  $("nav").classList.toggle("scrolled", y > 10);
+  const book = $("reserva").getBoundingClientRect();
+  $("mobileCta").classList.toggle("show", y > 500 && !(book.top < innerHeight && book.bottom > 0));
+  let cur = "";
+  secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+  links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// ===== Aparición al hacer scroll =====
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
